@@ -233,7 +233,7 @@ void updateTempo(unsigned long now_us) {
 //-----------------------カウントイン---------------------------------------------
 //            ※テスト用のプログラムが書いてあります．消してください．
 //             レイテンシ補正のテストはprocessing側で表示
-
+//              githubの機能機能確認
 void runCountIn() {
   countinReceived = 0;
 

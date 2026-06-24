@@ -1,7 +1,7 @@
 #include <Arduino.h>
 
 const int IR_RX_PIN = A2;  // 指揮者からの受信ピン
-const int IR_TX_PIN = 11;  // 指揮者への返送ピン
+const int IR_TX_PIN = 10;  // 指揮者への返送ピン
 
 const int BIT_TIME = 20;
 const int IR_THRESHOLD = 300;     
@@ -233,7 +233,7 @@ void updateTempo(unsigned long now_us) {
 //-----------------------カウントイン---------------------------------------------
 //            ※テスト用のプログラムが書いてあります．消してください．
 //             レイテンシ補正のテストはprocessing側で表示
-
+//              githubの機能機能確認
 void runCountIn() {
   countinReceived = 0;
 

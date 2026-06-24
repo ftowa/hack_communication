@@ -1,0 +1,272 @@
+% ハッカソン2 チーム25 作業ログ PairB（福田人和）
+% 記録期間：2026年6月11日〜6月16日
+\documentclass[a4paper,12pt]{article}
+\usepackage{luatexja}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\renewcommand{\refname}{参考文献}
+
+\geometry{top=25mm, headheight=15pt, bottom=25mm, left=25mm, right=25mm}
+
+\hypersetup{colorlinks=false, hidelinks}
+
+\begin{document}
+
+% ===== 表紙 =====
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{30mm}
+  {\Huge\bfseries 作業ログ}\\[10pt]
+  {〜カウントイン信号を用いたArduinoオーケストラ〜}\\[6pt]
+  \rule{\textwidth}{0.4pt}\\[6pt]
+  {\large 6月18日（木）〜6月23日（火）}\\[30mm]
+  {\normalsize
+    チーム25\\[8pt]
+    \begin{tabular}{rl}
+      24G1119 & 福田 人和 \\
+    \end{tabular}
+  }\\[20mm]
+  {\normalsize 担当：ソフトウェア設計（クロック送受信・移動平均アルゴリズム・レイテンシ補正）}\\[16mm]
+  {\normalsize \today}\\[6pt]
+\end{center}
+\end{titlepage}
+
+% ===== 本文開始 =====
+
+%=============================================================
+\section{進捗サマリー}
+%=============================================================
+
+\begin{itemize}[leftmargin=2em]
+  \item 全体進捗率：\hspace{1cm}80\%
+  \item マイルストーン達成状況：[達成]
+  \item 主要成果：
+    \begin{itemize}
+      \item 成果1：ハードウェアチームとの連携によるテスト
+      \item 成果2：ArduinoとProcessing間の通信実装
+      \item 成果3：レイテンシ補正の実装
+    \end{itemize}
+  \item 重大課題（影響度：高）：
+    \begin{itemize}
+      \item 複製化の結合未実装
+    \end{itemize}
+\end{itemize}
+
+\vspace{4mm}
+\hrule
+\vspace{4mm}
+
+%=============================================================
+\section{作業ログ}
+%=============================================================
+
+\begin{tabularx}{\textwidth}{|X|l|l|c|X|c|X|X|}
+\hline
+\textbf{作業項目} & \textbf{開始日} & \textbf{予定完了日} & \textbf{作業時間} & \textbf{状態} & \textbf{進捗率} & \textbf{依存関係・ブロッカー} & \textbf{コメント} \\
+\hline
+2.2.3 レイテンシ補正の実装 & 6/18 & 6/18 & 8\hspace{0.5cm}h & 完了 & 100\hspace{0.5cm}\% & processingnに音を入れていない & \\[4pt]
+\hline
+2.2.4 カウントインの実装 & - & 6/19 & 0\hspace{0.5cm}h & 完了 & 80\hspace{0.5cm}\% & テスト未実施 & \\[4pt]
+\hline
+3.1.2 移動平均算出精度の検証 & - & 6/22 & 0\hspace{0.5cm}h & 完了 & 100\hspace{0.5cm}\% & 第8週で実装・検証済み & 成功\\[4pt]
+\hline
+\end{tabularx}
+\vspace{4mm}
+\hrule
+\vspace{4mm}
+
+%=============================================================
+\section{ガントチャート比較}
+%=============================================================
+
+\subsection*{計画}
+
+\begin{tabularx}{\textwidth}{|l|X|c|c|c|c|c|c|}
+\hline
+\textbf{要素} & \textbf{活動タスク} & \textbf{6/18} & \textbf{6/19} & \textbf{6/20} & \textbf{6/21} & \textbf{6/22} & \textbf{6/23} \\
+\hline
+2.2.3 & レイテンシ補正の実装 & \cellcolor{black!30} & & & & & \\
+\hline
+2.2.4 & カウントインの実装 & & \cellcolor{black!30} & & & & \\
+\hline
+3.1.2 & 移動平均算出精度の検証 & & & \cellcolor{black!30} & \cellcolor{black!30} & \cellcolor{black!30} & \\
+\hline  
+\end{tabularx}
+
+\vspace{4mm}
+
+
+
+\subsection*{現在の進捗}
+
+\begin{tabularx}{\textwidth}{|l|X|c|c|c|c|c|c|c|}
+\hline
+\textbf{要素} & \textbf{活動タスク} & \textbf{6/18} & \textbf{6/19} & \textbf{6/20} & \textbf{6/21} & \textbf{6/22} & \textbf{6/23} & \textbf{TRL}  \\
+\hline
+2.2.3 & レイテンシ補正の実装 & & & & \cellcolor{black!30} & \cellcolor{black!30} & \cellcolor{black!30} & 4   \\
+\hline
+2.2.4 & カウントインの実装& \multicolumn{6}{c|}{\cellcolor{black!15}第8週で実装済み} & 4  \\
+\hline
+3.1.2 & 移動平均算出精度の検証 & \multicolumn{6}{c|}{\cellcolor{black!15}第8週で検証済み} & 4 \\
+\hline  
+\multicolumn{2}{|l|}{作業時間 (h)} & & & & 2 & 3 & 3 & - \\
+\hline
+\end{tabularx}
+
+
+\vspace{4mm}
+\hrule
+\vspace{4mm}
+
+%=============================================================
+\section{課題管理}
+%=============================================================
+
+\begin{tabularx}{\textwidth}{|X|X|c|c|X|l|l|}
+\hline
+\textbf{課題} & \textbf{発生原因} & \textbf{影響度} & \textbf{優先度} & \textbf{対策} & \textbf{期限} & \textbf{状態} \\
+\hline
+レイテンシ補正のテスト未実施 & ハードウェアチームとの連携不足 & 高 & 高 & ハードウェアチームとの連携 & 6/24 & 待機 \\[6pt]
+\hline
+\end{tabularx}
+
+
+\vspace{4mm}
+\hrule
+\vspace{4mm}
+
+%=============================================================
+\section{AI利用状況と検証}
+%=============================================================
+
+\subsection{利用内容}
+
+\begin{itemize}[leftmargin=2em]
+  \item 利用目的：[通信レイテンシ補正およびカウントイン信号の同期アルゴリズムの検証・実装に向けた最適化案の検討．]
+  \item 入力：
+    \begin{itemize}
+      \item Arduino間で送受信される信号のレイテンシを動的に計測・補正し，かつProcessing側での描画/音響タイミングと同期させるためのロジックを提示してください．
+    \end{itemize}
+  \item 出力概要：
+    \begin{itemize}
+      \item 移動平均を用いた受信時刻の平滑化アルゴリズム，および計算されたレイテンシに基づいたトリガー調整用関数．
+    \end{itemize}
+\end{itemize}
+
+\vspace{2mm}
+\hrule
+\vspace{2mm}
+
+\subsection{検証方法}
+
+\begin{itemize}[leftmargin=2em]
+  \item 検証手法：
+    \begin{itemize}
+      \item AIが提案したコードの実装および，シリアルモニタでのデバッグ出力を用いた通信遅延の分布確認．
+    \end{itemize}
+  \item 参照資料：
+    \begin{itemize}
+      \item Arduino公式リファレンス：pulseIn()関数の仕様および millis() の時間管理挙動\cite{ref:arduino-illis}
+      \item Processing公式ライブラリドキュメント\cite{ref:processing}
+    \end{itemize}
+  \item 検証手順：
+    \begin{enumerate}
+      \item 手順1：通信テストを行い，生データを収集．
+      \item 手順2：AIが提案した移動平均フィルタを適用し，補正後の出力値が演奏の同期において許容範囲内に収まるかを検証した．
+    \end{enumerate}
+\end{itemize}
+
+\vspace{2mm}
+\hrule
+\vspace{2mm}
+
+\subsection{ファクトチェック結果}
+
+\begin{itemize}[leftmargin=2em]
+  \item 一致点：
+    \begin{itemize}
+      \item 移動平均のアルゴリズム自体は，パケットロスの処理として正しく機能している。
+    \end{itemize}
+  \item 不一致・疑義：
+    \begin{itemize}
+      \item AIの提案するコードは，通信の初期動機処理が不足しており，プログラム開始直後のレイテンシ計算が不安定になる．
+    \end{itemize}
+  \item 最終判断：一部採用
+  \item 根拠：
+    \begin{itemize}
+      \item ルゴリズムの核は有効であるが，実際の現場環境では起動直後の同期が不可欠であるため，初期同期用のフラグ処理を自身で追加実装することで解決した．
+    \end{itemize}
+\end{itemize}
+
+\vspace{4mm}
+\hrule
+\vspace{4mm}
+
+%=============================================================
+\section{次回計画}
+%=============================================================
+
+\begin{itemize}[leftmargin=2em]
+  \item 目標：
+    \begin{itemize}
+      \item タスク1：バーコードによるテンポ変化を実装する．
+      \item タスク2：音チームと連携し，Processingのコードに音を追加する．
+      \item タスク3：複製化の結合を実装する．
+    \end{itemize}
+  \item 達成基準1：複製化に成功．
+  \item 達成基準2：音が鳴ることを確認する．
+    \begin{itemize}
+      \item 
+    \end{itemize}
+  \item 期限：
+    \begin{itemize}
+      \item タスク1：2026年6月30日
+      \item タスク2：2026年6月30日
+      \item タスク3：2026年6月30日
+    \end{itemize}
+\end{itemize}
+
+\vspace{4mm}
+\hrule
+\vspace{4mm}
+
+%=============================================================
+\section{その他}
+%=============================================================
+
+\begin{itemize}[leftmargin=2em]
+  \item 特記事項：チームの作業ログをまとめやすくするために，個人の作業ログはテンプレートを使用する．
+\end{itemize}
+
+\vspace{4mm}
+\hrule
+\vspace{4mm}
+
+%=============================================================
+\section{付録}
+%=============================================================
+
+
+\begin{thebibliography}{9}
+
+\bibitem{ref:arduino-illis} 
+株式会社武蔵野電波,Arduino公式リファレンス,\url{https://www.musashinodenpa.com/arduino/ref/}（参照　2026-05-24日）．
+
+\bibitem{ref:processing} 
+Processing,Reference,\url{https://processing.org/reference/}（参照　2026-06-14日）．
+
+\end{thebibliography}
+
+
+\end{document}
